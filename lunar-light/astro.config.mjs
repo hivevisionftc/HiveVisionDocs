@@ -60,6 +60,7 @@ export default defineConfig({
     sitemap(),
     starlight({
         components: {
+          Head: './src/components/Head.astro',
           ThemeProvider: './src/components/ForceDarkTheme.astro',
           ThemeSelect: './src/components/EmptyComponent.astro',
         },
@@ -118,39 +119,13 @@ export default defineConfig({
         {
           tag: 'meta',
           attrs: {
-            name: 'twitter:title',
-            content: 'Hive Vision',
-          },
-        },
-        {
-          tag: 'meta',
-          attrs: {
-            name: 'twitter:description',
-            content: tagline,
-          },
-        },
-        {
-          tag: 'meta',
-          attrs: {
             name: 'twitter:image',
             content: `${siteUrl}/og.png`,
           },
         },
         // --- OPEN GRAPH META TAGS ---
-        {
-          tag: 'meta',
-          attrs: {
-            property: 'og:title',
-            content: 'Hive Vision',
-          },
-        },
-        {
-          tag: 'meta',
-          attrs: {
-            property: 'og:description',
-            content: tagline,
-          },
-        },
+        // og:title / og:description intentionally omitted: Starlight emits
+        // per-page values from the page title and frontmatter description.
         {
           tag: 'meta',
           attrs: {

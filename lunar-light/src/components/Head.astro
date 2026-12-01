@@ -1,0 +1,28 @@
+---
+import ThemeHead from 'starlight-theme-black/overrides/Head.astro';
+
+const route = Astro.locals.starlightRoute;
+const is404 = route.id === '404';
+const isHome = route.id === '';
+
+if (is404) {
+  route.head = route.head
+    .filter((h) => !(h.tag === 'link' && h.attrs?.rel === 'canonical'))
+    .filter((h) => !(h.tag === 'meta' && h.attrs?.property === 'og:url'))
+    .map((h) =>
+      h.tag === 'meta' && h.attrs?.name === 'robots'
+        ? { ...h, attrs: { ...h.attrs, content: 'noindex, follow' } }
+        : h
+    );
+}
+
+if (isHome) {
+  route.head = route.head.map((h) =>
+    h.tag === 'meta' && h.attrs?.property === 'og:type'
+      ? { ...h, attrs: { ...h.attrs, content: 'website' } }
+      : h
+  );
+}
+---
+
+<ThemeHead />
