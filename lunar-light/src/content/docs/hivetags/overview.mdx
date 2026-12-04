@@ -1,0 +1,55 @@
+---
+title: Hive Tags Overview
+description: What Hive Tags is, how it scores hive cells, and which camera to use for it.
+---
+
+import { Aside, Badge } from '@astrojs/starlight/components';
+
+**Hive Tags** adds AprilTag hive cell detection on the same cameras that Hive Vision supports. It is separate from [Object Detection](/object-detection/overview), which finds the game pieces themselves.
+
+Works with either camera:
+
+- <Badge text="Limelight 3A" variant="note" />
+- <Badge text="USB webcam" variant="caution" />
+
+## What it detects
+
+**Hive Tags** reads the AprilTag clusters on hive cells and reports each cluster's id, range and angles, then decides which cluster you can score with.
+
+## How it scores
+
+A cluster is scorable when its name matches your alliance and its roll is within the roll limit, which drops the cells that are upside down. A separate tip check flags a cell whose pitch has moved since you calibrated the upright baseline.
+
+<Aside type="tip">Calibrate the baseline with a cell upright and at rest — every later pitch is compared against it.</Aside>
+
+Everything runs on the robot, with a live dashboard in the browser for the rules, the camera and the tag size.
+
+## See it in action
+
+<video autoPlay loop muted playsInline preload="metadata" style="width:100%;border-radius:0.5rem;display:block" aria-label="Limelight 3A dashboard tracking tag 39 as it moves away from the camera">
+  <source src="/media/limelight-demo.mp4" type="video/mp4" />
+  <img src="/media/limelight-demo.gif" alt="Limelight 3A dashboard tracking tag 39 as it moves away from the camera" style="width:100%;border-radius:0.5rem" />
+</video>
+
+The Limelight dashboard tracks tag 39 as it moves away from the camera — id, distance and decision margin update live.
+
+## Choose your camera
+
+Hive Tags runs on either camera, but it needs an AprilTag pipeline, not the Hive Vision neural network.
+
+|  | Limelight 3A | USB webcam |
+| --- | --- | --- |
+| **Dashboard source** | `LIMELIGHT` | `WEBCAM` |
+| **Configuration name** | `limelight` | `Webcam 1` |
+| **Pipeline** | An AprilTag pipeline (`pipe_fiducial`) | Runs on the Control Hub |
+
+<Aside type="note">A Limelight runs one pipeline at a time. If yours is on the neural detector, leave it there and use a USB webcam for Hive Tags.</Aside>
+
+## Where to find each guide
+
+| Page | What it covers |
+| --- | --- |
+| [Setup](/hivetags/setup) | Install Hive Tags, connect a camera and open the dashboard |
+| [Dashboard](/hivetags/dashboard) | What every dashboard control does, the targeting rules and the ports |
+| [Use it in your code](/hivetags/use-in-code) | The helpers your OpMode calls to target a cell and read the tip check |
+| [Troubleshooting](/hivetags/troubleshooting) | Common problems and how to fix them |

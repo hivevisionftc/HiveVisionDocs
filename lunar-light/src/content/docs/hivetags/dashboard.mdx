@@ -1,0 +1,86 @@
+---
+title: Hive Tags Dashboard
+description: What every Hive Tags dashboard group controls, the targeting rules, and the ports it uses
+---
+import { Aside } from '@astrojs/starlight/components';
+
+The **AprilTag Dashboard** OpMode serves a live page with a camera view, a target card and the controls below. It refreshes ten times a second, and the status bar at the top shows tags in view, frame rate, loop time and camera state.
+
+<Aside type="note">Settings apply while the OpMode runs — switch source, change the rules or rename the camera without restarting.</Aside>
+
+![USB webcam dashboard with four hive cell tags boxed and labelled with id and range](/media/hivetags-dashboard.png)
+
+*The webcam view: tags 30–33 boxed with id and range, and the live target card on the right.*
+
+## Controls
+
+| Group | What it controls |
+| --- | --- |
+| source | Switch between the USB webcam and the Limelight while the OpMode runs |
+| camera | Live view, webcam resolution, exposure, gain, camera name |
+| detector | Webcam decimation and pose solver. Hidden in Limelight mode, where the camera runs its own pipeline |
+| targeting | Alliance, roll limit, minimum cluster percent, minimum decision margin |
+| Limelight | Device name, host, poll rate, active pipeline, link to the camera's page, push tag size |
+| hive | Baseline pitch and tip threshold for the hive cell check |
+
+## Pose solver
+
+The **pose solver** in the detector group decides how a tag's range and angles are solved from the detection. Changing it takes effect on the next loop. It is webcam only: in Limelight mode the camera's own pipeline reports the poses, and a name the enum does not recognise falls back to `OPENCV_ITERATIVE`.
+
+| Option | What it is |
+| --- | --- |
+| `OPENCV_ITERATIVE` | Default. The stable, standard FTC pose solver |
+| `OPENCV_IPPE_SQUARE` | OpenCV planar solver for square tags |
+| `OPENCV_IPPE` | OpenCV planar solver |
+| `OPENCV_SOLVEPNP_EPNP` | OpenCV EPNP approximation |
+| `OPENCV_SQPNP` | OpenCV SQPnP solver |
+| `APRILTAG_BUILTIN` | Accepted, but the OpMode runs it as `OPENCV_ITERATIVE` |
+
+<Aside type="tip">Poses jitter, or a tag reports `no pose`? Switch the solver and watch the target card. Reset defaults puts it back to `OPENCV_ITERATIVE`.</Aside>
+
+### Setting it in code
+
+The dropdown is enough — the OpMode applies the change on the next loop and no code is needed. To change the starting value, the same option is the `poseSolver` field on `AprilTagConfig`, a string with the names from the table:
+
+```java
+public static final String POSE_SOLVER_DEFAULT = "OPENCV_ITERATIVE";
+public volatile String poseSolver = POSE_SOLVER_DEFAULT;
+```
+
+Edit `POSE_SOLVER_DEFAULT` for a new starting value. On your own `AprilTagProcessor`, call the SDK directly with the same names:
+
+```java
+aprilTag.setPoseSolver(AprilTagProcessor.PoseSolver.OPENCV_IPPE);
+```
+
+Whatever you pick is carried as `"poseSolver":"OPENCV_IPPE"`, both in the dashboard's POST and in the state JSON that **copy state JSON** exports.
+
+## Targeting rules
+
+A cluster is scorable when both conditions hold:
+
+1. **Alliance.** The cluster name starts with `R` or `B` and matches the alliance you selected. Set the alliance to `ANY` to accept both.
+2. **Roll.** The cluster's roll is within the roll limit (default 90 degrees). Outside it, the cell is upside down and not scorable.
+
+Two more filters are off by default: a minimum share of a cluster's tags that must be visible, and a minimum decision margin for a single tag.
+
+<Aside type="tip">Testing? Set the alliance to `ANY` so every tag is scorable, then tighten the rules once your cells are named for your alliance.</Aside>
+
+## Hive cell tip check
+
+The tag cluster sits on the underside of the cell, so the cluster's pitch changes when the cell tips. With a cell upright and at rest, press **calibrate baseline now** — that pitch becomes the baseline. Any cell whose pitch then differs from the baseline by more than the **tipped threshold** (default 25 degrees) is reported as tipped.
+
+## Use it in your code
+
+To make the same calls from your own OpMode — targeting, the tip check — see **[Use it in your code](/hivetags/use-in-code/)**.
+
+## Ports
+
+| Port | Used for |
+| --- | --- |
+| 8080, then 8082–8089 | The dashboard. It takes the first free port; 8081 is skipped |
+| 5801 | The Limelight's own web page, linked from the dashboard |
+| 5802 | The Limelight's MJPEG feed, relayed to the live view |
+| 5807 | The Limelight's REST API, used by push tag size |
+
+<Aside type="note">On a Control Hub port 8080 is always taken by OnBot Java, so the dashboard moves to 8082 — use the port from the telemetry line, not a guessed one.</Aside>

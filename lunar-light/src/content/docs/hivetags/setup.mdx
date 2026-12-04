@@ -1,0 +1,69 @@
+---
+title: Hive Tags Setup
+description: Set up Hive Tags AprilTag detection with a Limelight 3A or a USB webcam
+---
+
+import { Aside, Badge, FileTree } from '@astrojs/starlight/components';
+
+**Hive Tags** reads the AprilTag clusters on hive cells and scores them against your alliance rules. It runs on a Limelight 3A or a USB webcam, with a live dashboard in the browser.
+
+<Aside type="note">Hive Tags uses AprilTag pipelines, not the Hive Vision neural network. A Limelight runs one pipeline at a time, so if yours is on the neural detector, leave it there and use a USB webcam for Hive Tags.</Aside>
+
+Prerequisites:
+
+- <Badge text="FTC SDK 12.0+" variant="note" />
+- <Badge text="Android Studio" variant="caution" />
+- <Badge text="Limelight 3A, USB webcam, or both" variant="success" />
+
+## Installation
+
+Two ways to install — pick one.
+
+**Use this repository.** Clone it, open the `FtcRobotController/` folder in Android Studio, let Gradle sync, then build and deploy to the Robot Controller as usual.
+
+```bash
+git clone https://github.com/hivevisionftc/Hive-Tags.git
+```
+
+**Add it to your own robot project.** Add the seven Hive Tags files in `TeamCode/` of your FTC project — they depend only on the FTC SDK:
+
+<FileTree>
+- TeamCode
+  - java
+    - org.firstinspires.ftc.teamcode
+      - AprilTagDashboardOpMode.java //runs detection and the dashboard. This is the OpMode you start
+      - AprilTagTelemetryOpMode.java //webcam check that prints detections to telemetry
+      - AprilTagDashboardServer.java //the dashboard's HTTP server and embedded page
+      - AprilTagConfig.java //settings the dashboard can change at runtime
+      - AprilTagTargeting.java //alliance, roll and cluster rules
+      - LimelightBridge.java //Limelight results to SDK detections, and the tag size patcher
+      - MjpegFrameGrabber.java //encodes webcam frames for the live view
+</FileTree>
+
+**Paste in** each file from the repository: [AprilTagDashboardOpMode.java](https://github.com/hivevisionftc/Hive-Tags/blob/main/FtcRobotController/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/AprilTagDashboardOpMode.java) · [AprilTagTelemetryOpMode.java](https://github.com/hivevisionftc/Hive-Tags/blob/main/FtcRobotController/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/AprilTagTelemetryOpMode.java) · [AprilTagDashboardServer.java](https://github.com/hivevisionftc/Hive-Tags/blob/main/FtcRobotController/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/AprilTagDashboardServer.java) · [AprilTagConfig.java](https://github.com/hivevisionftc/Hive-Tags/blob/main/FtcRobotController/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/AprilTagConfig.java) · [AprilTagTargeting.java](https://github.com/hivevisionftc/Hive-Tags/blob/main/FtcRobotController/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/AprilTagTargeting.java) · [LimelightBridge.java](https://github.com/hivevisionftc/Hive-Tags/blob/main/FtcRobotController/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/LimelightBridge.java) · [MjpegFrameGrabber.java](https://github.com/hivevisionftc/Hive-Tags/blob/main/FtcRobotController/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/MjpegFrameGrabber.java)
+
+## Limelight 3A
+
+1. Name the Limelight `limelight` in the Driver Station configuration.
+2. Run the **AprilTag Dashboard** OpMode and set **source** to `LIMELIGHT`.
+3. Make sure the camera is on a pipeline that detects AprilTags (`pipe_fiducial`).
+
+Drag the **tag size** slider to your tag's real size, then press **push tag size to Limelight**. If the Limelight is not at `limelight.local`, type its hostname or IP in the **host** box — the page, the REST calls and the video all follow it.
+
+## USB webcam
+
+1. Plug the webcam into the Control Hub and name it `Webcam 1` in the Driver Station configuration.
+2. Run the **AprilTag Dashboard** OpMode with **source** set to `WEBCAM`.
+
+A different name? Type it in the **camera name** box and the stream rebuilds. To check a webcam before using the dashboard, run **AprilTag Telemetry (Webcam)** — it only prints detections to the Driver Station.
+
+## Open the dashboard
+
+The OpMode prints its address in Driver Station telemetry. It asks for port 8080 and moves to the next free port if that one is taken.
+
+| Connection | URL |
+| --- | --- |
+| Laptop on the robot's network | The `Dashboard:` line from telemetry, for example `http://192.168.43.1:8082` |
+| Control Hub over USB | Run `adb reverse tcp:8082 tcp:8082` with your port, then open `http://localhost:8082` |
+
+<Aside type="tip">Not scorable? The target card names the closest tag and the rule that rejected it.</Aside>

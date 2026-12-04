@@ -2,6 +2,7 @@
 title: Limelight 3A
 description: Set-up Hive Vision for your Limelight 3A
 ---
+
 import { Aside } from '@astrojs/starlight/components';
 import { Badge } from '@astrojs/starlight/components';
 
@@ -11,7 +12,7 @@ you can simply apply it in your pipeline settings and use various provided code 
 
 
 
-<Aside type="note">This installation is for Limelight 3A only, please refer to the `Installation` menu for other camera setups!</Aside>
+<Aside type="note">This installation is for Limelight 3A only, please refer to the [Webcam](/webcam/setup) section for other camera setups!</Aside>
 
 Prerequisites:
 
@@ -50,7 +51,36 @@ import { Steps } from '@astrojs/starlight/components';
 7. You may now point the Limeight at various etities and see detection the dashboard, if not try lowering the `Sensor Gain` and `Exposure` to ~20 and ~2200, and `confidence` lower according to your detection capabilities (0.3-0.4).
 
 </Steps>
-<Aside type="note">When operating this pipeline through our `Usages` or any code of your own, it is expected that you will need to change `confidence` of your tracking as variation in light, and obstacles can play a role.</Aside>
+<Aside type="note">When operating this pipeline through our [Limelight 3A TeleOp pages](/limelight/teleop-driving) or any code of your own, it is expected that you will need to change `confidence` of your tracking as variation in light, and obstacles can play a role.</Aside>
 
 
-Success! Congratulations on setting up Hive Vision for your Limelight 3A! Refer to the `Usages` panel, for how to apply this Neural Network in FTC working code!
+Success! Congratulations on setting up Hive Vision for your Limelight 3A! Refer to the [Limelight 3A TeleOp pages](/limelight/teleop-driving) for how to apply this Neural Network in FTC working code!
+
+## About the model
+
+The files you uploaded in step 5 and 6 are the Hive Vision neural network. These are the details of the version linked in this guide (v2.0.0).
+
+| Label | Class ID | Reported as |
+| --- | --- | --- |
+| `yellow_pollen` | 0 | Yellow pollen |
+| `red_nectar` | 1 | Red nectar |
+| `blue_nectar` | 2 | Blue nectar |
+
+| | |
+| --- | --- |
+| **File** | `best_limelight3a_ssd_mobilenetv2_300x300_v2_int8_dets25.tflite` |
+| **Architecture** | SSD-MobileNetV2, 300 × 300 |
+| **Input** | `uint8 [1,300,300,3]`, scale 1/255 |
+| **Output** | `TFLite_Detection_PostProcess`: `num[1]`, `scores[1,25]`, `class_ids[1,25]`, `boxes[1,25,4]` (normalized `ymin,xmin,ymax,xmax`), float32 |
+| **Max detections** | 25 per frame |
+| **Inference time** | About 18 to 21 ms |
+| **Size** | 5.19 MB |
+| **Training data** | 14,409 labeled images, 97.3% precision |
+
+<Aside type="note">If you read the raw outputs yourself, only trust slots where `i < num_detections[0]`. Anything past that is uninitialized memory.</Aside>
+
+## Next steps
+
+- [Tune your Limelight 3A →](/limelight/tuning) for camera height, pitch, sensor gain, exposure and confidence.
+- [TeleOp - Driving →](/limelight/teleop-driving) to drive toward detected game pieces.
+- [TeleOp - Pathing →](/limelight/teleop-pathing) to spline through detected game pieces.

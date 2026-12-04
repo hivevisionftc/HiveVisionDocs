@@ -2,6 +2,7 @@
 title: Webcam (HSV)
 description: Set up your control hub webcam using the HSV vision processor
 ---
+
 import { Aside } from '@astrojs/starlight/components';
 import { Badge } from '@astrojs/starlight/components';
 
@@ -15,7 +16,7 @@ import CodeBlock from './BallDetectorPipeline.java?raw';
 import telemetry from './telemetrySnippet.java?raw';
 
 
-<Aside type="note">This installation is for Webcam for control hub only, please refer to the `Installation` menu for other camera setups!</Aside>
+<Aside type="note">This installation is for Webcam for control hub only, please refer to the [Limelight 3A](/limelight/setup) section for other camera setups!</Aside>
 
 Prerequisites:
 
@@ -69,6 +70,20 @@ Prerequisites:
 
 7. If your camera's resolution is ** NOT 1920 x 1080**, follow these steps, otherwise continue to step 8.
 
+   The size and area values in `BallDetectorPipeline.java` are measured in pixels at the camera resolution, so they have to be scaled to yours. The example in step 5 asks for `1280 x 720`, so if you used it unchanged, this step applies to you.
+
+   1. Work out your scale factor: `(your width x your height) / (1920 x 1080)`.
+   2. Multiply `MIN_AREA_PX`, `MAX_AREA_PX`, `EXPECT_YELLOW_AREA`, `EXPECT_RED_AREA` and `EXPECT_BLUE_AREA` by that factor.
+   3. Leave the HSV ranges, `MIN_ASPECT`, `MAX_ASPECT`, `MIN_FILL` and `MAX_FILL` alone. They are colors and ratios, so they do not change with resolution.
+
+   | Constant | Default (1920 x 1080) | At 1280 x 720 (x 0.444) |
+   | --- | --- | --- |
+   | `MIN_AREA_PX` | 900 | 400 |
+   | `MAX_AREA_PX` | 12000 | 5333 |
+   | `EXPECT_YELLOW_AREA` | 3500 | 1556 |
+   | `EXPECT_RED_AREA` | 4200 | 1867 |
+   | `EXPECT_BLUE_AREA` | 4200 | 1867 |
+
 8. **Verify in 5 minutes**
          1. Deploy your code, and run your `OpMode` in the driver station, open `camera stream` with the right 3 dots
          ---
@@ -78,7 +93,7 @@ Prerequisites:
          ---
          4. Repeat the same with the blue and red nectar.
          ---
-          ![A rocketship in space](/webcam.png)
+          ![Webcam camera stream with an outline box around a detected game piece](/webcam.png)
 
 
 
@@ -88,4 +103,9 @@ Prerequisites:
 
 
 
-Success! Congratulations on setting up Hive Vision for your  Webcam! Refer to the `Usages` panel, for how to apply this pipeline in FTC working code!
+Success! Congratulations on setting up Hive Vision for your  Webcam! Refer to the [Webcam TeleOp page](/webcam/teleop-driving) for how to apply this pipeline in FTC working code!
+
+## Next steps
+
+- [Tune your webcam detection →](/webcam/tuning) for the HSV ranges and shape gates.
+- [TeleOp - Driving →](/webcam/teleop-driving) to drive toward detected game pieces.

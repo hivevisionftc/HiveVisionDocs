@@ -1,63 +1,47 @@
 ---
 title: Overview
-description: What Hive Vision is, what it detects, and which camera to choose.
+description: What Hive Vision is, what it includes, and where to start with Object Detection or Hive Tags.
 ---
 
 import { Aside, Badge, Steps } from '@astrojs/starlight/components';
 
-**Hive Vision** is a computer vision package for FIRST Tech Challenge (FTC) robots. It detects game pieces — yellow pollen, blue nectar, and red nectar — and reports their position in the camera view. It can be integrated with your camera of choice. Currently Hive Vision supports:
+**Hive Vision** is a computer vision package for FIRST Tech Challenge (FTC) robots. It detects game pieces — yellow pollen, blue nectar, and red nectar — and reports their position in the camera view. It can be integrated with your camera of choice. **Hive Tags** adds AprilTag hive cell detection on the same cameras. Currently Hive Vision supports:
 
 - <Badge text="Limelight 3A" variant="note" />
 - <Badge text="Webcam" variant="caution" />
 
-## What it detects
+## What Hive Vision includes
 
-Hive Vision labels each game piece it sees as `yellow_pollen`, `blue_nectar`, or `red_nectar`. On the Limelight 3A, each detection also includes a confidence score. You can use these results to drive toward a piece, line up with it, or decide what to pick up next.
+Hive Vision is made of two parts. They are set up separately, so you can use either one on its own or both together.
 
-## Choose your camera
-
-Both options give you detection. They differ in where the processing runs and how they are set up.
-
-|  | Limelight 3A | Webcam |
+|  | Object Detection | Hive Tags |
 | --- | --- | --- |
-| **Detection** | Neural network | HSV color thresholding |
-| **Runs on** | Limelight's own processor | Control Hub |
-| **Extra hardware** | Limelight 3A | Webcam |
-| **Confidence scores** | Yes | No |
-| **Best for** | Keeping vision off your robot code | Teams that already have a webcam |
+| **Detects** | Yellow pollen, blue nectar, and red nectar | AprilTag clusters on hive cells |
+| **Cameras** | Limelight 3A or Webcam | Limelight 3A, USB webcam, or both |
+| **How it works** | Neural network on a Limelight, or HSV color thresholding on the Control Hub | AprilTag pipelines, scored against your alliance rules |
+| **Start here** | [Object Detection →](/object-detection/overview) | [Hive Tags →](/hivetags/overview) |
 
-### Limelight 3A
+<Aside type="note">A Limelight runs one pipeline at a time. To use both parts, keep the neural network on the Limelight and give Hive Tags a USB webcam.</Aside>
 
-Hive Vision supports the Limelight 3A with an all-inclusive neural network package that you add to your pipeline to start tracking. The Limelight runs the detector on its own processor, so detection is unaffected by the FTC SDK and your robot code keeps its own resources. The model was trained on about 14,000 labeled images.
+## Object Detection
 
-[Install for Limelight 3A →](/installation/limelight)
+**Object Detection** finds the game pieces and reports where they are in the camera view. It has a separate guide for each camera, so you only read the one you use: [Limelight 3A](/limelight/setup) or [Webcam](/webcam/setup).
 
-### Webcam
+[Read the Object Detection overview →](/object-detection/overview)
 
-Hive Vision also offers a full package for HSV color detection on a webcam connected to your Control Hub. It uses color thresholding rather than a trained model, so it needs no model and no extra hardware beyond the webcam. Detection runs on the Control Hub itself, alongside your robot code.
+## Hive Tags
 
-[Install for Webcam →](/installation/webcam)
+**Hive Tags** scores hive cells against your alliance rules. Everything runs on the robot, with a live dashboard in the browser for the rules, the camera and the tag size.
 
-## Examples
-
-The **Usages** section shows how other teams built code around Hive Vision. Each example is a working OpMode you can start from.
-
-| Example | What it does |
-| --- | --- |
-| [Limelight TeleOp — Driving](/reference/teleop) | Drive toward detected game pieces and toggle Auto-Chase. |
-| [Limelight TeleOp — Pathing](/reference/auto) | Generate a spline that travels through detected game pieces. |
-| [Webcam TeleOp — Driving](/reference/webcamteleop) | Run the same idea with HSV detection on the Control Hub. |
+[Read the Hive Tags overview →](/hivetags/overview)
 
 ## Get started
 
 <Steps>
-1. Pick a camera from the two options above.
-2. Follow its install guide under **Installation** in the sidebar.
-3. Try a working example from the table above.
+1. Decide what you want to detect: game pieces with **Object Detection**, hive cells with **Hive Tags**, or both.
+2. For game pieces, pick a camera and follow its guide under **Limelight 3A** or **Webcam** in the sidebar.
+3. For hive cells, follow [Hive Tags →](/hivetags/setup).
+4. Try a working example from the **TeleOp** pages in the sidebar.
 </Steps>
-
-## What is next
-
-AprilTag detection is on the way. Follow the [GitHub repository](https://github.com/hivevisionftc/Hive-Vision) for updates, or join the [Discord](https://discord.gg/ga5WphW4QZ) to ask questions.
 
 <Aside type="tip">Not sure which camera fits your robot? Start with the Limelight 3A guide — it needs no extra hardware beyond the camera and keeps vision off your Control Hub.</Aside>

@@ -2,6 +2,7 @@
 title: Webcam Teleop- Driving
 description: A simple test-friendly teleop for your Webcam presented by Owen Cassidy from team 17113 - Hunga Munga
 ---
+
 import { Aside } from '@astrojs/starlight/components';
 import { Badge } from '@astrojs/starlight/components';
 import { CardGrid } from '@astrojs/starlight/components';
@@ -9,7 +10,7 @@ import { Code } from '@astrojs/starlight/components';
 import { Steps, FileTree } from '@astrojs/starlight/components';
 
 **How this code works**:
-This code acts as an ad-on to the `HiveVisionOpmode.java` that was created at the end of `Webcam` installation. It simply tracks the desired entities in your Webcam's FOV and will drive towards it. This OpMode is likely not to use during a match but can be taken for inspiration on use cases for your team.
+This code acts as an ad-on to the `HiveVisionOpmode.java` that was created at the end of [Webcam setup](/webcam/setup). It simply tracks the desired entities in your Webcam's FOV and will drive towards it. This OpMode is likely not to use during a match but can be taken for inspiration on use cases for your team.
 In order to leave manual mode, and force your robot to detect entities and move towards them, you must enable `Auto-Chase` as shown below.
 
 During Teleop:<br></br>
@@ -20,7 +21,7 @@ During Teleop:<br></br>
 • Right Stick (X-axis): Turns Left / Right in place.<br></br>
 
 
-<Aside type="note">This code will ONLY work on a Webcam, please look at the usages menu for your camera. </Aside>
+<Aside type="note">This code will ONLY work on a Webcam, please look at the [Limelight 3A](/limelight/teleop-driving) section for your camera. </Aside>
 
 
 <video
@@ -36,7 +37,7 @@ During Teleop:<br></br>
     </video>
 
 ## Quickstart:
-Since Webcam Installation has been completed, you should be left with a `HiveVisionOpmode.java` in your teamcode, replace that code with <a href="https://github.com/hivevisionftc/Hive-Vision/blob/main/demo/workingCode/HiveVisionOpmode.java
+Since [Webcam setup](/webcam/setup) has been completed, you should be left with a `HiveVisionOpmode.java` in your teamcode, replace that code with <a href="https://github.com/hivevisionftc/Hive-Vision/blob/main/demo/workingCode/HiveVisionOpmode.java
 " target="_blank" rel="noopener noreferrer">
 this</a>
 
@@ -58,4 +59,3 @@ Change the following code
 </Steps>
 
 You are all set! Please refer to the top of the page to learn how to operate the `HiveVisionOpmode`
-

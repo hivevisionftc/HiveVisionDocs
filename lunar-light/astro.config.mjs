@@ -6,7 +6,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 const siteUrl = 'https://hivevision.dev';
-const tagline = 'Pollen and nectar detection for FTC robots. AprilTags are next.';
+const tagline = 'Pollen, nectar, and AprilTag detection for FTC robots.';
 const logoUrl = `${siteUrl}/favicon-512.png`;
 
 // Structured data so Google reads the site name and logo as "Hive Vision"
@@ -56,11 +56,20 @@ const structuredData = JSON.stringify({
 // https://astro.build
 export default defineConfig({
     site: 'https://hivevision.dev',
+  redirects: {
+    '/installation/limelight': '/limelight/setup',
+    '/installation/limelight-tuning': '/limelight/tuning',
+    '/installation/webcam': '/webcam/setup',
+    '/reference/teleop': '/limelight/teleop-driving',
+    '/reference/auto': '/limelight/teleop-pathing',
+    '/reference/webcamteleop': '/webcam/teleop-driving',
+  },
   integrations: [
     sitemap(),
     starlight({
         components: {
           Head: './src/components/Head.astro',
+          SiteTitle: './src/components/SiteTitle.astro',
           ThemeProvider: './src/components/ForceDarkTheme.astro',
           ThemeSelect: './src/components/EmptyComponent.astro',
         },
@@ -164,33 +173,38 @@ export default defineConfig({
           ],
         },
         {
-          label: 'Installation',
+          label: 'Object Detection',
           items: [
-            { label: 'Limelight 3A', slug: 'installation/limelight' },
-            { label: 'Limelight Tuning', slug: 'installation/limelight-tuning' },
-            { label: 'Webcam', slug: 'installation/webcam'}
+            { label: 'Overview', slug: 'object-detection/overview' },
+            {
+              label: 'Limelight 3A',
+              items: [
+                { label: 'Setup', slug: 'limelight/setup' },
+                { label: 'Tuning', slug: 'limelight/tuning' },
+                { label: 'TeleOp- Driving', slug: 'limelight/teleop-driving' },
+                { label: 'TeleOp- Pathing', slug: 'limelight/teleop-pathing' },
+              ],
+            },
+            {
+              label: 'Webcam',
+              items: [
+                { label: 'Setup', slug: 'webcam/setup' },
+                { label: 'Tuning', slug: 'webcam/tuning' },
+                { label: 'Teleop- Driving', slug: 'webcam/teleop-driving' },
+              ],
+            },
           ],
         },
-       {
-         label: 'Usages',
-         items: [
-           {
-             label: 'Limelight 3A',
-             collapsed: true,
-             items: [
-               { label: 'TeleOp- Driving', link: 'reference/teleop' },
-               { label: 'TeleOp- Pathing', link: 'reference/auto' }
-             ]
-           },
-           {
-             label: 'Webcam',
-             collapsed: true,
-             items: [
-               { label: 'Teleop- Driving', link: 'reference/webcamteleop' },
-             ]
-           }
-         ]
-       }
+        {
+          label: 'Hive Tags',
+          items: [
+            { label: 'Overview', slug: 'hivetags/overview' },
+            { label: 'Setup', slug: 'hivetags/setup' },
+            { label: 'Dashboard', slug: 'hivetags/dashboard' },
+            { label: 'Use it in your code', slug: 'hivetags/use-in-code' },
+            { label: 'Troubleshooting', slug: 'hivetags/troubleshooting' },
+          ],
+        },
       ],
     }),
   ],

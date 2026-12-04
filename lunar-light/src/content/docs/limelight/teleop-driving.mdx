@@ -2,6 +2,7 @@
 title: Limelight Teleop- Driving
 description: A working TeleOp for testing purposes for your Limelight 3a presented by 13100 - 47 Beavers
 ---
+
 import { Aside } from '@astrojs/starlight/components';
 import { Badge } from '@astrojs/starlight/components';
 import { CardGrid } from '@astrojs/starlight/components';
@@ -25,7 +26,7 @@ During Teleop:<br></br>
 • Left Bumper (LB): Runs the Intake manually at full power (stops running when released).<br></br>
 
 
-<Aside type="note">This code will ONLY work on a Limelight 3A, please look at the usages menu for your camera. </Aside>
+<Aside type="note">This code will ONLY work on a Limelight 3A, please look at the [Webcam](/webcam/teleop-driving) section for your camera. </Aside>
 
 Video
 <video
@@ -54,9 +55,8 @@ this</a> code in your teamcode folder like so
 ## Adapt to your robot:
 Change the following code
 <Steps>
-    1. Change your limelight pipeline to your Hive Vision neural network from `Installation`
+    1. Change your limelight pipeline to your Hive Vision neural network from [Limelight 3A setup](/limelight/setup)
     2. Change your limelight configuration to the one listed in your `Driver Station`
     3. Change your drivetrain motor configuration to the ones shown in your `Driver Station` lines 54-57
     4. Change your intake motor configuration to the one shown in your `Driver Station` on line 58
 </Steps>
-
